@@ -1,8 +1,6 @@
 using Krypton.Toolkit;
+
 using MMEXView.Data;
-=========
-using MMEXView.Data.Transactions;
->>>>>>>>> Temporary merge branch 2
 
 namespace MMEXView
 {
@@ -12,56 +10,17 @@ namespace MMEXView
 
         public Main()
         {
+            InitializeComponent();
+        }
+
         private async Task OpenDatabaseAsync(string filePath)
         {
             _loadCts?.Cancel();
             _loadCts?.Dispose();
             _loadCts = new CancellationTokenSource();
 
-            var grid = kryptonNavigator1.Pages[0].Controls
-        .OfType<Data.Transactions.TransactionsGrid>().FirstOrDefault();
-            if (grid == null) return;
-
             SqliteHelper.connection = $"Data Source={filePath};Version=3;Read Only=True;";
-            kryptonNavigator1.Pages[0].Text = Path.GetFileName(filePath);
-            grid.LoadDatabase(filePath);
-            try
-            {
-                await transactionsGrid1.LoadDatabaseAsync(filePath, _loadCts.Token);
 
-                Properties.Settings.Default.LastDatabasePath = filePath;
-                Properties.Settings.Default.Save();
-            }
-        private TransactionsGrid? GetTransactionsGrid()
-        {
-            if (kryptonNavigator1.Pages.Count == 0)
-                return null;
-
-            return kryptonNavigator1.Pages[0].Controls
-                .OfType<TransactionsGrid>()
-                .FirstOrDefault();
-        }
-
-        private async Task OpenDatabaseAsync(string filePath)
-        {
-            var grid = GetTransactionsGrid();
-            if (grid == null)
-            {
-        private async void openToolStripMenuItem_Click(object sender, EventArgs e)
-                    this,
-                    "Transactions grid not found.",
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                return;
-            }
-
-            _loadCts?.Cancel();
-
-            await OpenDatabaseAsync(dlg.FileName);
-        }
-
-        private async void Main_Load(object sender, EventArgs e)
             if (kryptonNavigator1.Pages.Count > 0)
             {
                 kryptonNavigator1.Pages[0].Text = Path.GetFileName(filePath);
@@ -69,7 +28,7 @@ namespace MMEXView
 
             try
             {
-                await grid.LoadDatabaseAsync(filePath, _loadCts.Token);
+                await transactionsGrid1.LoadDatabaseAsync(filePath, _loadCts.Token);
 
                 Properties.Settings.Default.LastDatabasePath = filePath;
                 Properties.Settings.Default.Save();
@@ -90,7 +49,6 @@ namespace MMEXView
         }
 
         private async void openToolStripMenuItem_Click(object sender, EventArgs e)
->>>>>>>>> Temporary merge branch 2
         {
             using var dlg = new OpenFileDialog
             {
@@ -101,35 +59,6 @@ namespace MMEXView
             if (dlg.ShowDialog(this) != DialogResult.OK)
                 return;
 
-<<<<<<<<< Temporary merge branch 1
-            var grid = kryptonNavigator1.Pages[0].Controls.OfType<Data.Transactions.TransactionsGrid>().FirstOrDefault();
-
-            if (grid == null)
-            {
-                MessageBox.Show(this, "Transactions grid not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            // ★ 여기 추가: OptionsDac 등에서 사용할 전역 연결 문자열 설정
-            SqliteHelper.connection = $"Data Source={dlg.FileName};Version=3;Read Only=True;";
-
-            kryptonNavigator1.Pages[0].Text = Path.GetFileName(dlg.FileName);
-            grid.LoadDatabase(dlg.FileName);
-
-            Properties.Settings.Default.LastDatabasePath = dlg.FileName;
-            Properties.Settings.Default.Save();
-        }
-
-        private void Main_Load(object sender, EventArgs e)
-        {
-            string lastPath = Properties.Settings.Default.LastDatabasePath;
-
-            if(!string.IsNullOrEmpty(lastPath) && File.Exists(lastPath))
-            {
-                OpenDatabase(lastPath);
-            }
-        }
-=========
             await OpenDatabaseAsync(dlg.FileName);
         }
 
@@ -137,8 +66,11 @@ namespace MMEXView
         {
             string lastPath = Properties.Settings.Default.LastDatabasePath;
 
+            if (!string.IsNullOrEmpty(lastPath) && File.Exists(lastPath))
             {
+                await OpenDatabaseAsync(lastPath);
             }
+        }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
