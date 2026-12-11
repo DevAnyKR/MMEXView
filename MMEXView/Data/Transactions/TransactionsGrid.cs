@@ -19,6 +19,7 @@ namespace MMEXView.Data.Transactions
         {
             InitializeComponent();
 
+
             _searchTimer = new System.Windows.Forms.Timer { Interval = 220 };
             _searchTimer.Tick += SearchTimer_Tick;
 
@@ -29,30 +30,17 @@ namespace MMEXView.Data.Transactions
             Disposed += TransactionsGrid_Disposed;
         }
 
-        public async Task LoadDatabaseAsync(string filePath, CancellationToken cancellationToken = default)
         {
-            var dataSet = await Task.Run(() =>
-            {
-                cancellationToken.ThrowIfCancellationRequested();
 
                 var ds = new DataSet();
-                using var conn = new SQLiteConnection($"Data Source={filePath};Version=3;Read Only=True;");
-                conn.Open();
+            using var conn = new SQLiteConnection($"Data Source={filePath};Version=3;Read Only=True;");
+            conn.Open();
 
-                var sql = TransactionsSql.All.Replace("{CATEG_DELIMITER}", " > ");
+            var sql = TransactionsSql.All.Replace("{CATEG_DELIMITER}", " > ");
 
-                using var cmd = new SQLiteCommand(sql, conn);
-                using var adapter = new SQLiteDataAdapter(cmd);
-                adapter.Fill(ds, "Transactions");
+            using var cmd = new SQLiteCommand(sql, conn);
+            using var adapter = new SQLiteDataAdapter(cmd);
 
-                return ds;
-            }, cancellationToken);
-
-            if (IsDisposed || Disposing)
-            {
-                dataSet.Dispose();
-                return;
-            }
 
             BindDataSet(dataSet);
         }
@@ -218,32 +206,6 @@ namespace MMEXView.Data.Transactions
             var matchedIds = new List<string>();
             var seenIds = new HashSet<string>();
 
-            foreach (DataRow row in master.Rows)
-            {
-                bool matched = false;
-                foreach (var colName in activeCols)
-                {
-                    var val = row[colName];
-                    if (val != null && val != DBNull.Value &&
-                        val.ToString()!.Contains(keyword, StringComparison.OrdinalIgnoreCase))
-                    {
-                        matched = true;
-                        break;
-                    }
-                }
-
-                if (matched && master.Columns.Contains("TRANSID"))
-                {
-                    var idStr = row["TRANSID"]?.ToString();
-                    if (!string.IsNullOrEmpty(idStr) && seenIds.Add(idStr))
-                    {
-                        matchedIds.Add(idStr);
-                    }
-                }
-            }
-
-            master.DefaultView.RowFilter = matchedIds.Count > 0
-                ? $"TRANSID IN ({string.Join(",", matchedIds)})"
                 : "1=0";
         }
 
