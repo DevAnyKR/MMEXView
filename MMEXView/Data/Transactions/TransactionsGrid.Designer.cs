@@ -49,8 +49,6 @@
             kryptonDataGridView1.Dock = DockStyle.Fill;
             kryptonDataGridView1.Location = new Point(0, 29);
             kryptonDataGridView1.Name = "kryptonDataGridView1";
-            kryptonDataGridView1.ReadOnly = true;
-            kryptonDataGridView1.Size = new Size(715, 241);
             kryptonDataGridView1.TabIndex = 0;
             // 
             // kryptonPanel1
@@ -84,9 +82,7 @@
             kryptonPanel2.Controls.Add(kryptonLabel2);
             kryptonPanel2.Controls.Add(richDetailNote);
             kryptonPanel2.Dock = DockStyle.Bottom;
-            kryptonPanel2.Location = new Point(0, 270);
             kryptonPanel2.Name = "kryptonPanel2";
-            kryptonPanel2.Size = new Size(715, 200);
             kryptonPanel2.TabIndex = 2;
             // 
             // kryptonLabel2
@@ -104,7 +100,6 @@
             richDetailNote.Name = "richDetailNote";
             richDetailNote.ReadOnly = true;
             richDetailNote.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richDetailNote.Size = new Size(649, 200);
             richDetailNote.TabIndex = 0;
             richDetailNote.Text = "";
             // 

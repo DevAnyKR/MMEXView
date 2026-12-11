@@ -79,7 +79,7 @@ namespace MMEXView.Data.Transactions
             foreach (DataGridViewColumn col in kryptonDataGridView1.Columns)
             {
                 col.Visible = false;
-                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.None; // 기본은 고정
+                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
                 col.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             }
 
@@ -90,7 +90,7 @@ namespace MMEXView.Data.Transactions
 
                 if (kryptonDataGridView1.Columns.Contains(colName))
                 {
-                    var col = kryptonDataGridView1.Columns[colName];
+                    var col = kryptonDataGridView1.Columns[colName]!;
                     col.Visible = true;
                     col.DisplayIndex = i;
 
@@ -112,24 +112,21 @@ namespace MMEXView.Data.Transactions
                         _ => colName
                     };
 
-                    // ★ 금액 컬럼(WITHDRAWAL, DEPOSIT) 처리
                     if (colName == "WITHDRAWAL" || colName == "DEPOSIT")
                     {
                         col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
                         col.Width = 100;
                     }
-                    // ★ 특정 컬럼은 내용에 맞게 자동 조정
-                    else if (colName == "TRANSDATE" || colName == "TRANSID" || colName == "STATUS" || colName == "LASTUPDATEDTIME" || colName == "ACCOUNTNAME" || colName =="PAYEENAME" || colName == "STATUS")
+                    else if (colName == "TRANSDATE" || colName == "TRANSID" || colName == "STATUS" ||
+                             colName == "LASTUPDATEDTIME" || colName == "ACCOUNTNAME" || colName == "PAYEENAME")
                     {
                         col.AutoSizeMode = DataGridViewAutoSizeColumnMode.DisplayedCells;
                     }
-                    // ★ NOTES 컬럼만 남는 공간을 채우도록 설정
                     else if (colName == "NOTES" || colName == "GROUPSPLITNOTES")
                     {
                         col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-                        col.MinimumWidth = 200; // 최소 너비 지정 (너무 작아지지 않게)
+                        col.MinimumWidth = 200;
                     }
-                    // 나머지 컬럼은 적절한 기본 너비 지정
                     else
                     {
                         col.Width = 100;
@@ -137,7 +134,13 @@ namespace MMEXView.Data.Transactions
                 }
             }
 
-            // ★ 그리드 전체가 남는 공간을 채우도록 설정
+            kryptonDataGridView1.Enabled = true;
+            kryptonDataGridView1.ReadOnly = true;
+            kryptonDataGridView1.AllowUserToAddRows = false;
+            kryptonDataGridView1.AllowUserToDeleteRows = false;
+            kryptonDataGridView1.EditMode = DataGridViewEditMode.EditProgrammatically;
+            kryptonDataGridView1.RowHeadersVisible = true;
+            kryptonDataGridView1.SelectionMode = DataGridViewSelectionMode.RowHeaderSelect;
             kryptonDataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
         }
 
@@ -202,7 +205,6 @@ namespace MMEXView.Data.Transactions
                 return;
             }
 
-            // 필터 대상 컬럼을 필요한 컬럼으로 한정하고, DataView 행 수 기준으로 빠르게 필터링
             var searchCols = new[]
             {
                 "TRANSACTIONNUMBER", "ACCOUNTNAME", "PAYEENAME", "STATUS",
@@ -284,15 +286,12 @@ namespace MMEXView.Data.Transactions
 
         private void KryptonDataGridView1_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
         {
-            // 헤더 행은 무시
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
 
             var dgv = kryptonDataGridView1;
             string columnName = dgv.Columns[e.ColumnIndex].Name;
-
             var row = dgv.Rows[e.RowIndex];
 
-            // ID 컬럼(TRANSID)에만 적용 (입금/출금/이체 배경색)
             if (columnName == "TRANSID")
             {
                 if (dgv.Columns.Contains("TRANSCODE"))
@@ -301,19 +300,18 @@ namespace MMEXView.Data.Transactions
 
                     Color backColor = transCode switch
                     {
-                        "Deposit"    => DepositBackColor, // 입금 (연한 초록)
-                        "Withdrawal" => WithdrawalBackColor, // 출금 (연한 빨강)
-                        "Transfer"   => TransferBackColor, // 이체 (연한 파랑)
-                        _            => Color.White                   // 기타
+                        "Deposit"    => DepositBackColor,
+                        "Withdrawal" => WithdrawalBackColor,
+                        "Transfer"   => TransferBackColor,
+                        _            => Color.White
                     };
 
                     e.CellStyle.BackColor = backColor;
-                    e.CellStyle.SelectionBackColor = backColor; // 선택 시에도 색상 유지
+                    e.CellStyle.SelectionBackColor = backColor;
                 }
-                return; // ★ ID 컬럼 처리는 여기서 끝내고, 아래 COLOR 로직을 타지 않게 함
+                return;
             }
 
-            // TRANSDATE 컬럼의 날짜 형식 지정
             if (columnName == "TRANSDATE" || columnName == "LASTUPDATEDTIME")
             {
                 var value = e.Value;
@@ -326,22 +324,19 @@ namespace MMEXView.Data.Transactions
                 }
             }
 
-            // WITHDRAWAL, DEPOSIT 컬럼의 금액 형식 지정
             if (columnName == "WITHDRAWAL" || columnName == "DEPOSIT")
             {
                 if (e.Value != null && e.Value != DBNull.Value)
                 {
                     if (decimal.TryParse(e.Value.ToString(), out decimal amount))
                     {
-                        // 소수점이 있으면 그대로, 없으면 정수로 표시. 천 단위 콤마 적용.
                         e.Value = amount.ToString("#,##0.####################");
                         e.FormattingApplied = true;
                     }
                 }
             }
 
-            // COLOR 컬럼에 따라 행 색상 변경
-            if(dgv.Columns.Contains("COLOR"))
+            if (dgv.Columns.Contains("COLOR"))
             {
                 var colorValue = row.Cells["COLOR"].Value;
                 if (colorValue != null && colorValue != DBNull.Value)
@@ -358,7 +353,6 @@ namespace MMEXView.Data.Transactions
                 }
             }
 
-            // STATUS 컬럼이 존재하고, 값이 "R"이 아닌 경우 글씨를 굵게 표시
             if (dgv.Columns.Contains("STATUS"))
             {
                 string status = row.Cells["STATUS"].Value?.ToString()?.Trim() ?? "";

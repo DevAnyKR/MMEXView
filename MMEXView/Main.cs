@@ -1,7 +1,5 @@
 using Krypton.Toolkit;
-
 using MMEXView.Data;
-using MMEXView.Data.Transactions;
 
 namespace MMEXView
 {
@@ -14,40 +12,22 @@ namespace MMEXView
             InitializeComponent();
         }
 
-        private TransactionsGrid? GetTransactionsGrid()
-        {
-            if (kryptonNavigator1.Pages.Count == 0)
-                return null;
-
-            return kryptonNavigator1.Pages[0].Controls
-                .OfType<TransactionsGrid>()
-                .FirstOrDefault();
-        }
-
         private async Task OpenDatabaseAsync(string filePath)
         {
-            var grid = GetTransactionsGrid();
-            if (grid == null)
-            {
-                MessageBox.Show(
-                    this,
-                    "Transactions grid not found.",
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                return;
-            }
-
             _loadCts?.Cancel();
             _loadCts?.Dispose();
             _loadCts = new CancellationTokenSource();
 
             SqliteHelper.connection = $"Data Source={filePath};Version=3;Read Only=True;";
-            kryptonNavigator1.Pages[0].Text = Path.GetFileName(filePath);
+
+            if (kryptonNavigator1.Pages.Count > 0)
+            {
+                kryptonNavigator1.Pages[0].Text = Path.GetFileName(filePath);
+            }
 
             try
             {
-                await grid.LoadDatabaseAsync(filePath, _loadCts.Token);
+                await transactionsGrid1.LoadDatabaseAsync(filePath, _loadCts.Token);
 
                 Properties.Settings.Default.LastDatabasePath = filePath;
                 Properties.Settings.Default.Save();
