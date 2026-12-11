@@ -1,5 +1,6 @@
 ﻿using System.Data;
 using System.Data.SQLite;
+using System.Windows.Forms;
 
 namespace MMEXView.Data.Transactions
 {
@@ -29,41 +30,18 @@ namespace MMEXView.Data.Transactions
             Disposed += TransactionsGrid_Disposed;
         }
 
-        public async Task LoadDatabaseAsync(string filePath, CancellationToken cancellationToken = default)
         {
-            var dataSet = await Task.Run(() =>
-            {
-                cancellationToken.ThrowIfCancellationRequested();
 
                 var ds = new DataSet();
-                using var conn = new SQLiteConnection($"Data Source={filePath};Version=3;Read Only=True;");
-                conn.Open();
+            using var conn = new SQLiteConnection($"Data Source={filePath};Version=3;Read Only=True;");
+            conn.Open();
 
-                var sql = TransactionsSql.All.Replace("{CATEG_DELIMITER}", " > ");
+            var sql = TransactionsSql.All.Replace("{CATEG_DELIMITER}", " > ");
 
-                using var cmd = new SQLiteCommand(sql, conn);
-                using var adapter = new SQLiteDataAdapter(cmd);
-                adapter.Fill(ds, "Transactions");
+            using var cmd = new SQLiteCommand(sql, conn);
+            using var adapter = new SQLiteDataAdapter(cmd);
 
-                return ds;
-            }, cancellationToken);
 
-            if (IsDisposed || Disposing)
-            {
-                dataSet.Dispose();
-                return;
-            }
-
-            BindDataSet(dataSet);
-        }
-
-        private void TransactionsGrid_Disposed(object? sender, EventArgs e)
-        {
-            _searchTimer.Stop();
-            _searchTimer.Tick -= SearchTimer_Tick;
-            _searchTimer.Dispose();
-            ResetFontCache();
-            _dataSet?.Dispose();
         }
 
         private void SetupGridColumns()
@@ -121,7 +99,6 @@ namespace MMEXView.Data.Transactions
                     // ★ 특정 컬럼은 내용에 맞게 자동 조정
                     else if (colName == "TRANSDATE" || colName == "TRANSID" || colName == "STATUS" || colName == "LASTUPDATEDTIME" || colName == "ACCOUNTNAME" || colName =="PAYEENAME" || colName == "STATUS")
                     {
-                        col.AutoSizeMode = DataGridViewAutoSizeColumnMode.DisplayedCells;
                     }
                     // ★ NOTES 컬럼만 남는 공간을 채우도록 설정
                     else if (colName == "NOTES" || colName == "GROUPSPLITNOTES")
@@ -141,56 +118,7 @@ namespace MMEXView.Data.Transactions
             kryptonDataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
         }
 
-        private void BindDataSet(DataSet newDataSet)
         {
-            _searchTimer.Stop();
-            txtSearch.TextChanged -= txtSearch_TextChanged;
-            txtSearch.Clear();
-            txtSearch.TextChanged += txtSearch_TextChanged;
-
-            var oldDataSet = _dataSet;
-            _dataSet = newDataSet;
-
-            var table = _dataSet.Tables["Transactions"];
-            if (table == null) return;
-
-            kryptonDataGridView1.SuspendLayout();
-            try
-            {
-                kryptonDataGridView1.DataSource = null;
-                kryptonDataGridView1.DataSource = table;
-                SetupGridColumns();
-            }
-            finally
-            {
-                kryptonDataGridView1.ResumeLayout(true);
-            }
-
-            oldDataSet?.Dispose();
-        }
-
-        private Font GetBoldFont(Font baseFont)
-        {
-            if (_boldFont == null || _cachedBaseFont != baseFont)
-            {
-                _boldFont?.Dispose();
-                _cachedBaseFont = baseFont;
-                _boldFont = new Font(baseFont, baseFont.Style | FontStyle.Bold);
-            }
-            return _boldFont;
-        }
-
-        private void ResetFontCache()
-        {
-            _boldFont?.Dispose();
-            _boldFont = null;
-            _cachedBaseFont = null;
-        }
-
-        private void ApplySearchFilter()
-        {
-            if (_dataSet == null || !_dataSet.Tables.Contains("Transactions"))
-                return;
 
             var keyword = txtSearch.Text.Trim();
             var master = _dataSet.Tables["Transactions"]!;
@@ -202,46 +130,7 @@ namespace MMEXView.Data.Transactions
                 return;
             }
 
-            // 필터 대상 컬럼을 필요한 컬럼으로 한정하고, DataView 행 수 기준으로 빠르게 필터링
-            var searchCols = new[]
-            {
-                "TRANSACTIONNUMBER", "ACCOUNTNAME", "PAYEENAME", "STATUS",
-                "CATEGFULLNAME", "GROUPTAG", "NOTES", "GROUPSPLITNOTES"
-            };
 
-            var activeCols = searchCols.Where(c => master.Columns.Contains(c)).ToArray();
-            if (activeCols.Length == 0)
-                return;
-
-            var matchedIds = new List<string>();
-            var seenIds = new HashSet<string>();
-
-            foreach (DataRow row in master.Rows)
-            {
-                bool matched = false;
-                foreach (var colName in activeCols)
-                {
-                    var val = row[colName];
-                    if (val != null && val != DBNull.Value &&
-                        val.ToString()!.Contains(keyword, StringComparison.OrdinalIgnoreCase))
-                    {
-                        matched = true;
-                        break;
-                    }
-                }
-
-                if (matched && master.Columns.Contains("TRANSID"))
-                {
-                    var idStr = row["TRANSID"]?.ToString();
-                    if (!string.IsNullOrEmpty(idStr) && seenIds.Add(idStr))
-                    {
-                        matchedIds.Add(idStr);
-                    }
-                }
-            }
-
-            master.DefaultView.RowFilter = matchedIds.Count > 0
-                ? $"TRANSID IN ({string.Join(",", matchedIds)})"
                 : "1=0";
         }
 
@@ -301,9 +190,6 @@ namespace MMEXView.Data.Transactions
 
                     Color backColor = transCode switch
                     {
-                        "Deposit"    => DepositBackColor, // 입금 (연한 초록)
-                        "Withdrawal" => WithdrawalBackColor, // 출금 (연한 빨강)
-                        "Transfer"   => TransferBackColor, // 이체 (연한 파랑)
                         _            => Color.White                   // 기타
                     };
 
@@ -341,20 +227,16 @@ namespace MMEXView.Data.Transactions
             }
 
             // COLOR 컬럼에 따라 행 색상 변경
-            if(dgv.Columns.Contains("COLOR"))
+            var colorValue = row.Cells["COLOR"].Value;
+            if (int.TryParse(colorValue.ToString(), out int colorId) && colorId >= 1 && colorId <= 7)
             {
-                var colorValue = row.Cells["COLOR"].Value;
-                if (colorValue != null && colorValue != DBNull.Value)
+                Color rowColor = Data.Options.OptionsDac.GetColorbyUserColor(colorId);
+                if (rowColor != Color.Transparent)
                 {
-                    if (int.TryParse(colorValue.ToString(), out int colorId) && colorId >= 1 && colorId <= 7)
-                    {
-                        Color rowColor = Data.Options.OptionsDac.GetColorbyUserColor(colorId);
-                        if (rowColor != Color.Transparent)
-                        {
-                            e.CellStyle.BackColor = rowColor;
-                            e.CellStyle.SelectionBackColor = rowColor;
-                        }
-                    }
+                    e.CellStyle.BackColor = rowColor;
+                    e.CellStyle.SelectionBackColor = rowColor;
+                }
+            }
                 }
             }
 
@@ -365,7 +247,6 @@ namespace MMEXView.Data.Transactions
                 if (!string.Equals(status, "R", StringComparison.OrdinalIgnoreCase))
                 {
                     var baseFont = e.CellStyle?.Font ?? row.DefaultCellStyle.Font ?? dgv.Font;
-                    e.CellStyle!.Font = GetBoldFont(baseFont);
                 }
             }
         }
