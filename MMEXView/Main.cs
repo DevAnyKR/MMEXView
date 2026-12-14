@@ -78,5 +78,23 @@ namespace MMEXView
             _loadCts?.Dispose();
             base.OnFormClosing(e);
         }
+
+        private async void toolRefresh_Click(object sender, EventArgs e)
+        {
+            string lastPath = Properties.Settings.Default.LastDatabasePath;
+
+            if (string.IsNullOrEmpty(lastPath) || !File.Exists(lastPath))
+            {
+                MessageBox.Show(
+                    this,
+                    "No recent database file found.\r\nPlease open a database first.",
+                    "Refresh",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return;
+            }
+
+            await OpenDatabaseAsync(lastPath);
+        }
     }
 }

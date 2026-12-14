@@ -32,8 +32,8 @@
             kryptonToolStrip1 = new Krypton.Toolkit.KryptonToolStrip();
             menuFile = new Krypton.Toolkit.Utilities.KryptonToolStripMenuItemUACShield();
             openToolStripMenuItem = new ToolStripMenuItem();
+            toolRefresh = new ToolStripButton();
             kryptonStatusStrip1 = new Krypton.Toolkit.KryptonStatusStrip();
-            kryptonMenuStrip1 = new Krypton.Toolkit.KryptonMenuStrip();
             kryptonNavigator1 = new Krypton.Navigator.KryptonNavigator();
             kryptonPage1 = new Krypton.Navigator.KryptonPage();
             transactionsGrid1 = new MMEXView.Data.Transactions.TransactionsGrid();
@@ -47,8 +47,8 @@
             // kryptonToolStrip1
             // 
             kryptonToolStrip1.Font = new Font("Segoe UI", 9F);
-            kryptonToolStrip1.Items.AddRange(new ToolStripItem[] { menuFile });
-            kryptonToolStrip1.Location = new Point(0, 24);
+            kryptonToolStrip1.Items.AddRange(new ToolStripItem[] { menuFile, toolRefresh });
+            kryptonToolStrip1.Location = new Point(0, 0);
             kryptonToolStrip1.Name = "kryptonToolStrip1";
             kryptonToolStrip1.Size = new Size(1884, 25);
             kryptonToolStrip1.TabIndex = 1;
@@ -56,10 +56,11 @@
             // 
             // menuFile
             // 
+            menuFile.DisplayStyle = ToolStripItemDisplayStyle.Text;
             menuFile.DropDownItems.AddRange(new ToolStripItem[] { openToolStripMenuItem });
             menuFile.Image = (Image)resources.GetObject("menuFile.Image");
             menuFile.Name = "menuFile";
-            menuFile.Size = new Size(53, 25);
+            menuFile.Size = new Size(37, 25);
             menuFile.Text = "&File";
             // 
             // openToolStripMenuItem
@@ -68,6 +69,15 @@
             openToolStripMenuItem.Size = new Size(103, 22);
             openToolStripMenuItem.Text = "&Open";
             openToolStripMenuItem.Click += openToolStripMenuItem_Click;
+            // 
+            // toolRefresh
+            // 
+            toolRefresh.Image = Properties.Resources.Refresh_16x;
+            toolRefresh.ImageTransparentColor = Color.Magenta;
+            toolRefresh.Name = "toolRefresh";
+            toolRefresh.Size = new Size(66, 22);
+            toolRefresh.Text = "Refresh";
+            toolRefresh.Click += toolRefresh_Click;
             // 
             // kryptonStatusStrip1
             // 
@@ -79,22 +89,14 @@
             kryptonStatusStrip1.TabIndex = 4;
             kryptonStatusStrip1.Text = "kryptonStatusStrip1";
             // 
-            // kryptonMenuStrip1
-            // 
-            kryptonMenuStrip1.Font = new Font("Segoe UI", 9F);
-            kryptonMenuStrip1.Location = new Point(0, 0);
-            kryptonMenuStrip1.Name = "kryptonMenuStrip1";
-            kryptonMenuStrip1.Size = new Size(1884, 24);
-            kryptonMenuStrip1.TabIndex = 0;
-            // 
             // kryptonNavigator1
             // 
             kryptonNavigator1.Button.CloseButtonDisplay = Krypton.Navigator.ButtonDisplay.ShowDisabled;
             kryptonNavigator1.Dock = DockStyle.Fill;
-            kryptonNavigator1.Location = new Point(0, 49);
+            kryptonNavigator1.Location = new Point(0, 25);
             kryptonNavigator1.Pages.AddRange(new Krypton.Navigator.KryptonPage[] { kryptonPage1 });
             kryptonNavigator1.SelectedIndex = 0;
-            kryptonNavigator1.Size = new Size(1884, 724);
+            kryptonNavigator1.Size = new Size(1884, 748);
             kryptonNavigator1.TabIndex = 7;
             kryptonNavigator1.Text = "kryptonNavigator1";
             // 
@@ -106,7 +108,7 @@
             kryptonPage1.LastVisibleSet = true;
             kryptonPage1.MinimumSize = new Size(150, 50);
             kryptonPage1.Name = "kryptonPage1";
-            kryptonPage1.Size = new Size(1882, 697);
+            kryptonPage1.Size = new Size(1882, 721);
             kryptonPage1.Text = "kryptonPage1";
             kryptonPage1.ToolTipTitle = "Page ToolTip";
             kryptonPage1.UniqueName = "4a5328823aeb42f9b24d72ab6338b4c8";
@@ -116,7 +118,7 @@
             transactionsGrid1.Dock = DockStyle.Fill;
             transactionsGrid1.Location = new Point(0, 0);
             transactionsGrid1.Name = "transactionsGrid1";
-            transactionsGrid1.Size = new Size(1882, 697);
+            transactionsGrid1.Size = new Size(1882, 721);
             transactionsGrid1.TabIndex = 0;
             // 
             // Main
@@ -127,7 +129,6 @@
             Controls.Add(kryptonNavigator1);
             Controls.Add(kryptonStatusStrip1);
             Controls.Add(kryptonToolStrip1);
-            Controls.Add(kryptonMenuStrip1);
             Name = "Main";
             Text = "MMEX Viewer";
             TransparencyKey = Color.Empty;
@@ -148,9 +149,9 @@
         private Krypton.Toolkit.Utilities.KryptonToolStripMenuItemUACShield menuFile;
         private ToolStripMenuItem openToolStripMenuItem;
         private Krypton.Toolkit.KryptonStatusStrip kryptonStatusStrip1;
-        private Krypton.Toolkit.KryptonMenuStrip kryptonMenuStrip1;
         private Krypton.Navigator.KryptonNavigator kryptonNavigator1;
         private Krypton.Navigator.KryptonPage kryptonPage1;
         private Data.Transactions.TransactionsGrid transactionsGrid1;
+        private ToolStripButton toolRefresh;
     }
 }
