@@ -117,36 +117,13 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="kryptonToolStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <metadata name="menuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="menuFile.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAAlZJREFUOE+1ktlPE1Eche9lBmNItVRNQIQ6VOKGYP8D+88YQzSxvjQmvuiDK6JI
-        NMjWQUWpVSy4EaKmCrLINtCyRLqMdCgFNTREE03Q3zEzjYUS45N+yZf7cM85DzeXsf9BmXv6kN0d9Nub
-        AsmldwKW+gV/ws+k9bkM7LKSe6BWcRysH5PLGgPYey9Gu+8n8DPM6fsEp2SfiM+vBTnxQnSoPpabUS5v
-        GE+WNwZQ6p6ifc0hlLTOw+ZZIFtrAjTDQDMcPyYZvo1yJHtEfHopYLFLSKYHymoV2DwJo1B8d95w5524
-        IU0zQ0xzYIoRTTLQBEPimYj0QGnNEKSWVMF6O07WW3Moap5DkawZYUwwUJDrJyHIgCCn+Y41A/ur+lOF
-        5jkUujXsaNJQ0KgbAwIMCHBgnBONMZDCgDFG8bbs1YE9l94mC+tVFDTEDLfXzyKvbhZ5Nz8ACtcljDKk
-        5LQywKF5s1ffYOGx4PvanQXo63p4hAEjHDTMsO26iq01UWzRvRaFpTqK/HOj2OV67ksPaA9Ex8cOkWiQ
-        Ew0xYJgThhhhkMFSHYHlagTmKxEyV0VgvhyG5OqiEucTR3pAJ+4V5OVOgWiAAQOc0M+ga64KY3NlCJsq
-        w2S6GEL+qR7YjrfLGWUdVWa5WouoLD8VgD5O6OVALzdKpgszyDkforyTb1B87JEiOX2ZH+k3+khMFv2L
-        HpFWXnGgm1PO2fcwnQmi4EQnpKMP/ZJT/nN5LWqdeFpzZ+NLexYsrl6yVrRBqvA41+f+ilq7UYre2KBK
-        R7x+6bDXvv7+n/ELsraQ1KIayM8AAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="toolStripDropDownButton1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACNSURBVDhPY/j27dt/SjADiHByciILoxjw4f1HkjDJBjy/
-        dfL/iW5TME2WASe6Tf4fqpUCG0KWARAXmBB2waSzr/4vuPQawwB0jNWArH0v/ksvfATGhAzBMABZMzGG
-        oBig07ASQzM2Q0Ds1hMvMQ1A14SOQRpBGMYHuZYkA7BhkKspMgCEqWcAJZiBUgAABzX8nOIkzeMAAAAA
-        SUVORK5CYII=
-</value>
-  </data>
-  <metadata name="kryptonStatusStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>325, 17</value>
+  <metadata name="statusStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>134, 17</value>
+  </metadata>
+  <metadata name="toolStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>251, 17</value>
   </metadata>
 </root>

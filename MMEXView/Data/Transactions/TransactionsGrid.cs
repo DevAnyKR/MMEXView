@@ -6,7 +6,7 @@ namespace MMEXView.Data.Transactions
     public partial class TransactionsGrid : UserControl
     {
         private DataSet? _dataSet;
-        private readonly System.Windows.Forms.Timer _searchTimer;
+        private System.Threading.Timer? _searchTimer;
         private Font? _boldFont;
         private Font? _cachedBaseFont;
 
@@ -19,8 +19,11 @@ namespace MMEXView.Data.Transactions
         {
             InitializeComponent();
 
-            _searchTimer = new System.Windows.Forms.Timer { Interval = 220 };
-            _searchTimer.Tick += SearchTimer_Tick;
+            _searchTimer = new System.Threading.Timer(_ =>
+            {
+                if (IsDisposed) return;
+                BeginInvoke(new Action(ApplySearchFilter));
+            }, null, Timeout.Infinite, Timeout.Infinite);
 
             txtSearch.TextChanged += txtSearch_TextChanged;
             kryptonDataGridView1.SelectionChanged += KryptonDataGridView1_SelectionChanged;
@@ -59,9 +62,6 @@ namespace MMEXView.Data.Transactions
 
         private void TransactionsGrid_Disposed(object? sender, EventArgs e)
         {
-            _searchTimer.Stop();
-            _searchTimer.Tick -= SearchTimer_Tick;
-            _searchTimer.Dispose();
             ResetFontCache();
             _dataSet?.Dispose();
         }
@@ -146,7 +146,6 @@ namespace MMEXView.Data.Transactions
 
         private void BindDataSet(DataSet newDataSet)
         {
-            _searchTimer.Stop();
             txtSearch.TextChanged -= txtSearch_TextChanged;
             txtSearch.Clear();
             txtSearch.TextChanged += txtSearch_TextChanged;
@@ -249,13 +248,11 @@ namespace MMEXView.Data.Transactions
 
         private void txtSearch_TextChanged(object? sender, EventArgs e)
         {
-            _searchTimer.Stop();
-            _searchTimer.Start();
+            _searchTimer?.Change(220, Timeout.Infinite);
         }
 
         private void SearchTimer_Tick(object? sender, EventArgs e)
         {
-            _searchTimer.Stop();
             ApplySearchFilter();
         }
 
