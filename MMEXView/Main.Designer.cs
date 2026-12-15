@@ -33,10 +33,14 @@
             menuFile = new Krypton.Toolkit.Utilities.KryptonToolStripMenuItemUACShield();
             openToolStripMenuItem = new ToolStripMenuItem();
             toolRefresh = new ToolStripButton();
+            toolStripDropDownButton1 = new ToolStripDropDownButton();
+            menuSelectTableACCOUNTLIST_V1 = new ToolStripMenuItem();
             kryptonStatusStrip1 = new Krypton.Toolkit.KryptonStatusStrip();
             kryptonNavigator1 = new Krypton.Navigator.KryptonNavigator();
             kryptonPage1 = new Krypton.Navigator.KryptonPage();
             transactionsGrid1 = new MMEXView.Data.Transactions.TransactionsGrid();
+            iNFOTABLEV1ToolStripMenuItem = new ToolStripMenuItem();
+            aSSETSV1ToolStripMenuItem = new ToolStripMenuItem();
             kryptonToolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)kryptonNavigator1).BeginInit();
             kryptonNavigator1.SuspendLayout();
@@ -47,7 +51,7 @@
             // kryptonToolStrip1
             // 
             kryptonToolStrip1.Font = new Font("Segoe UI", 9F);
-            kryptonToolStrip1.Items.AddRange(new ToolStripItem[] { menuFile, toolRefresh });
+            kryptonToolStrip1.Items.AddRange(new ToolStripItem[] { menuFile, toolRefresh, toolStripDropDownButton1 });
             kryptonToolStrip1.Location = new Point(0, 0);
             kryptonToolStrip1.Name = "kryptonToolStrip1";
             kryptonToolStrip1.Size = new Size(1884, 25);
@@ -78,6 +82,23 @@
             toolRefresh.Size = new Size(66, 22);
             toolRefresh.Text = "Refresh";
             toolRefresh.Click += toolRefresh_Click;
+            // 
+            // toolStripDropDownButton1
+            // 
+            toolStripDropDownButton1.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripDropDownButton1.DropDownItems.AddRange(new ToolStripItem[] { iNFOTABLEV1ToolStripMenuItem, menuSelectTableACCOUNTLIST_V1, aSSETSV1ToolStripMenuItem });
+            toolStripDropDownButton1.Image = (Image)resources.GetObject("toolStripDropDownButton1.Image");
+            toolStripDropDownButton1.ImageTransparentColor = Color.Magenta;
+            toolStripDropDownButton1.Name = "toolStripDropDownButton1";
+            toolStripDropDownButton1.Size = new Size(48, 22);
+            toolStripDropDownButton1.Text = "Table";
+            // 
+            // menuSelectTableACCOUNTLIST_V1
+            // 
+            menuSelectTableACCOUNTLIST_V1.Name = "menuSelectTableACCOUNTLIST_V1";
+            menuSelectTableACCOUNTLIST_V1.Size = new Size(180, 22);
+            menuSelectTableACCOUNTLIST_V1.Text = "ACCOUNTLIST_V1";
+            menuSelectTableACCOUNTLIST_V1.Click += menuSelectTableACCOUNTLIST_V1_Click;
             // 
             // kryptonStatusStrip1
             // 
@@ -121,6 +142,20 @@
             transactionsGrid1.Size = new Size(1882, 721);
             transactionsGrid1.TabIndex = 0;
             // 
+            // iNFOTABLEV1ToolStripMenuItem
+            // 
+            iNFOTABLEV1ToolStripMenuItem.Name = "iNFOTABLEV1ToolStripMenuItem";
+            iNFOTABLEV1ToolStripMenuItem.Size = new Size(180, 22);
+            iNFOTABLEV1ToolStripMenuItem.Text = "INFOTABLE_V1";
+            iNFOTABLEV1ToolStripMenuItem.Click += menuSelectTableINFOTABLE_V1_Click;
+            // 
+            // aSSETSV1ToolStripMenuItem
+            // 
+            aSSETSV1ToolStripMenuItem.Enabled = false;
+            aSSETSV1ToolStripMenuItem.Name = "aSSETSV1ToolStripMenuItem";
+            aSSETSV1ToolStripMenuItem.Size = new Size(180, 22);
+            aSSETSV1ToolStripMenuItem.Text = "ASSETS_V1";
+            // 
             // Main
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -153,5 +188,9 @@
         private Krypton.Navigator.KryptonPage kryptonPage1;
         private Data.Transactions.TransactionsGrid transactionsGrid1;
         private ToolStripButton toolRefresh;
+        private ToolStripDropDownButton toolStripDropDownButton1;
+        private ToolStripMenuItem menuSelectTableACCOUNTLIST_V1;
+        private ToolStripMenuItem iNFOTABLEV1ToolStripMenuItem;
+        private ToolStripMenuItem aSSETSV1ToolStripMenuItem;
     }
 }
